@@ -1,17 +1,17 @@
-1. Documentation technique
-Présentation du projet
+# 1. Documentation technique
+## Présentation du projet
 To-do List App est une application simple de création et de gestion de Todolist sur ordinateur, par le biais d'un navigateur internet. Elle prend en charge la création, la modification et la suppression des tâches à effectuer dans la journée, sans nécessité d'enregistrement de l'utilisateur ni téléchargement supplémentaire.
 Documentation technique
 L'application utilise l'architecture MVC qui est composée de trois types de modules avec des responsabilités différentes:
 Le Modèle (Model): contient les données de l'application, celles entrées par l'utilisateur et peux les manipuler. Il communique seulement avec le contrôleur. Il gère la création, lecture, mise à jour et la suppression des données.
 La Vue (View): représente la partie visible de l'interface graphique. La vue se sert du modèle, elle contient des éléments visuels et la logique nécéssaire pour afficher les données provenant du modèle. Ici la vue représente le modèle sous plusieurs formes: "All", "Active", "Completed".
 Le Contrôleur (Controller): Il interprète la demande de l'utilisateur en se servant des services qu'offre le modèle. Le contrôleur fournira ensuite les données à la Vue qui les présentera à l'utilisateur.
-Architecture du code
+## Architecture du code
 index.html
 Entrée de l'application.
 index.css
 Styles pour l'application.
-model.js
+### model.js
 •	Class Model: pour créer une nouvelle instance Model
 •	Méthode create: nouveau modèle de tâche (todo)
 •	Méthode read: trouve un modèle dans le storage et le retourne
@@ -19,7 +19,7 @@ model.js
 •	Méthode remove: supprime le Modèle du storage
 •	Méthode removeAll: supprime tous les modèles du storage
 •	Méthode getCount: compte toutes les tâches (todo)
-view.js
+### view.js
 •	Class View: pour créer une nouvelle instance View
 •	Méthode _removeItem: supprime une tâche (todo)
 •	Méthode _clearCompletedButton: visibilité du bouton "clear completed"
@@ -38,7 +38,7 @@ view.js
 •	setFilter: filtre l'affichage des tâches (todos) clearNewTodo: efface les nouvelles tâches
 •	elementComplete: affiche une tâche complété
 •	editItem: montre une tâche qui est modifié editItemDone: montrera une tâche qui a été modifiée
-controller.js
+### controller.js
 •	Class Controller: pour créer une instance de Controller
 •	Méthode setView: charge la Vue
 •	Méthode showAll: montre toutes les tâches
@@ -54,7 +54,7 @@ controller.js
 •	Méthode toggleAll: bascule toutes les tâches sélectionnées ou non
 •	Méthode _updateCount: mise à jour du nombre de tâches dans le storage
 •	Méthode _filter: filtre les tâches dans le storage soit actives /complétées
-app.js
+### app.js
 Initialise l'application et instancie les objets Class Todo: initialisation du programme et instanciation des objets nécessaires function setView(): correspond au chargement de la page/vue.
 helper.js
 Méthode et fonction utiles pour interagir avec le DOM (alternative à JQuery) function qs(): querySelector - cible le premier élément html donné en paramètre sous forme de sélecteur CSS function qsa(): querySelectorAll - cible tous les éléments du DOM ayant le sélecteur CSS passé en paramètre function: $on() - ajoutera un écouteur d'évènement function: $delegate() - pose des écouteurs d'événement non pas sur un ancêtre de l'élément HTML ciblé dans le DOM. function: $parent - récupère l’élément html parent d'un enfant du DOM.
@@ -66,18 +66,18 @@ Gère les données et le stockage dans le storage
 •	Méthode save: enregistrer une nouvelle tâche dans le storage
 •	Méthode remove: supprime une tâche du storage
 •	Méthode drop: remise à zéro des données dans le storage
-template.js
+### template.js
 Le HTML d'une tâche todo Class Template: le template par défaut d'une tâche (todo) Méthode show: insère les donnée de la tâche dans le template Méthode itemCounter: compte les nouvelles tâches (todo) Méthode clearCompletedButton: affiche le bouton clear completed si il y a au moins une tâche complétée.
  
-2. Les bugs
-1. La faute de frappe
+## 2. Les bugs
+### 1. La faute de frappe
 Dans controller.js, ligne 95, on fait référence à "Controller.prototype.adddItem" plutôt qu'à "Controller.prototype.addItem".
 Cette erreur a pu être trouvée lorsqu'on test l'application, nous avons une erreur dans la console : "Uncaught TypeError: self.addItem is not a function at controller.js:17 at HTMLInputElement. (view.js:177)"
-2. Le conflit éventuel possible entre deux IDs identiques
+### 2. Le conflit éventuel possible entre deux IDs identiques
 Pour trouver cette erreur, nous avions comme indice qu'il pouvait y avoir un problème au niveau des ID's, il a fallu chercher un peu partout, comprendre le code pour comprendre l'erreur. Fichier store.js, ligne 83, un id est généré. Ligne 88, nous allons ajouter un chiffre à notre id, 6 fois de suite. Le chiffre ajouté est un chiffre aléatoire entre 0 et 9. Il serait donc possible d'avoir un doublon entre 2 id's, pas tout de suite, mais avec le temps ou bien avec un peu de malchance, cela arrivera. Il faut donc mettre en place une nouelle façon de générer les id's. La nouvelle méthode est la suivante :
 •	var newId = Date.now(); Date.now va renvoyer le nombre de millisecondes écoulées depuis le 1er janvier 1970
 
-3. Soucis d’affichage dans le CSS
+### 3. Soucis d’affichage dans le CSS
 Correction des URL ligne 191 et 195
 .todo-list li .toggle:after {
     content: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%22-10%20-18%20100%20135%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22none%22%20stroke%3D%22%23ededed%22%20stroke-width%3D%223%22/%3E%3C/svg%3E');
@@ -91,7 +91,7 @@ Correction des URL ligne 191 et 195
 
 
  
-3. Test unitaires
+## 3. Test unitaires
 Test Unitaires avec Jasmine
 Jasmine est utilisé pour effectuer les tests unitaires de l'application.
 C'est un framework de test open-source pour JavaScript qui vise à fonctionner sur n'importe quelle plate-forme compatible JavaScript. Sa syntaxe est facile à lire.
@@ -107,7 +107,7 @@ Les tests à réaliser:
 •	l.209: Doit ajouter une nouvelle tâche todo au Model
 •	l.255: Doit supprimer une entrée du Model
  
-4. Audit de performances et comparatif avec une application concurrente
+## 4. Audit de performances et comparatif avec une application concurrente
 Audit de performances
 Afin de mesurer les performances de notre application (temps de chargement des scripts, temps d'attente avant de pouvoir interagir avec la page...), nous utilisons le service Lighthouse de Google. Celui-ci renvoie un rapport incluant les temps de chargement des scripts, des images, le niveau d'accessibilité, la qualité du référencement, les bonnes pratiques respectées ou non, ainsi qu'une note générale concernant la possibilité de maintenir facilement l'application à jour sur la durée.
 Des pistes d'améliorations sont présentées dans le chapitre Analyse des métriques.
@@ -139,7 +139,7 @@ Notre application n'est pas la seule sur le marché. Afin de proposer un produit
 •	création de plusieurs listes, navigation entre celles-ci
 •	explications un peu plus nombreuses concernant l'utilisation, interface globalement moins austère
  
-5. Conclusion
+## 5. Conclusion
 L'application TodoList est légère et simple à utiliser. Trop peut-être, puisque dès la vidange du cache, les listes disparaissent. Il serait intéressant de trouver un compromis entre légèreté et assistance à l'utilisateur.
 Le code quant à lui est rédigé dans une architecture moderne et claire, mais dans une syntaxe vieillissante et redondante. ES6 est bien plus clair, le suivi et le maintien n'en seront que plus aisés. Par ailleurs, le passage par un service de minification du code serait largement bénéfique.
 La partie visuelle est un modèle de sobriété, mais le choix des couleurs ne permet pas de cibler le plus grand nombre. Un choix de thème personnalisé pourrait permettre à l'utilisateur d'adapter le rendu sans pour autant alourdir le code.
